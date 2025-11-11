@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<title>ฟอร์มรับเงิน</title>
+<style>
+body{
+    font-family:"TH Sarabun New",Tahoma,sans-serif;
+    font-size:18px;
+    line-height:1.5;
+    margin:0;
+    background:#f5f5f5;
+    color:#000;
+}
+
+.container{
+    max-width:900px;
+    margin:20px auto;
+    padding:20px 30px;
+    background:#fff;
+    border:1px solid #ccc;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.center{text-align:center;}
+.right{text-align:right; margin-bottom:10px;}
+
+.underline,input[type="text"],input[type="date"],input[type="number"],textarea.input{
+    display:inline-block;
+    border:none;
+    border-bottom:1px dotted #000;
+    min-width:140px;
+    height:1.4em;
+    vertical-align:bottom;
+    padding-left:4px;
+    font-size:16px;
+    background:transparent;
+    outline:none;
+}
+
+textarea.input{
+    height:auto;
+    min-height:3em;
+    padding:4px 0;
+    resize:none;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="number"]:focus,
+textarea.input:focus{
+    border-bottom:2px solid #000;
+}
+
+.small-underline{min-width:70px;}
+
+.table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+    font-size:16px;
+}
+
+.table td,.table th{
+    border:1px solid #000;
+    padding:6px 8px;
+    text-align:center;
+}
+
+.sign{
+    margin-top:40px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.sign div{text-align:center;width:45%;font-size:16px;}
+
+.box{
+    border:1px solid #000;
+    padding:10px;
+    margin-top:15px;
+    font-size:16px;
+}
+
+.row{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+}
+
+.row > div{
+    flex:1 1 200px;
+}
+
+.preview-docs{
+    margin-top:15px;
+}
+
+.preview-docs img{
+    max-width:180px;
+    max-height:180px;
+    margin:5px;
+    border:1px solid #000;
+    padding:4px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+    cursor:pointer;
+    background:#007bff;
+    color:#fff;
+    border:none;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+input[type="text"], input[type="date"], input[type="number"]{
+    font-size:16px;
+    padding:2px 4px;
+    margin:2px 0;
+}
+
+.file-blocks{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:10px;
+}
+
+.file-block{
+    flex:1 1 200px;
+    border:2px dashed #007bff;
+    border-radius:8px;
+    padding:15px;
+    text-align:center;
+    background:#f0f8ff;
+    cursor:pointer;
+    transition:0.3s;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:120px;
+}
+
+.file-block:hover{
+    background:#e0f0ff;
+    border-color:#0056b3;
+}
+
+.file-block input[type="file"]{
+    display:none;
+}
+
+.file-block span{
+    font-size:16px;
+    color:#007bff;
+}
+
+.select-wrapper{
+    position:relative;
+    display:inline-block;
+    width:100%;
+}
+
+.select-wrapper select{
+    -webkit-appearance:none;
+    -moz-appearance:none;
+    appearance:none;
+    border:none;
+    border-bottom:1px dotted #000;
+    background:transparent;
+    width:100%;
+    padding:4px 24px 4px 0;
+    font-size:16px;
+    outline:none;
+    cursor:pointer;
+}
+
+.select-wrapper::after{
+    content: ">";
+    position:absolute;
+    right:0;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:16px;
+    color:#000;
+    pointer-events:none;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+<form action="save.php" method="POST" enctype="multipart/form-data">
+
+<div class="center">
+<img src="https://th.bing.com/th/id/R.503a4dc2c8839cf796cb3942f96691a5?rik=GM96Bu2iqL86iw&riu=http%3a%2f%2fess.rmuti.ac.th%2fRMUTI%2fAdmission%2fImage%2frmuti_BIG_logo.gif" width="100" alt="logo">
+<br><strong>ใบสำคัญรับเงิน</strong><br>ภาคเรียนที่ 1 ปีการศึกษา 2568<br>มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน วิทยาเขตขอนแก่น<br>จังหวัดขอนแก่น
+</div>
+
+<p class="right">เอกสารหมายเลข 1</p>
+<p style="margin-bottom:12px;">วันที่ <input type="date" name="date"></p>
+
+<div class="row">
+    <div><label>ชื่อผู้ปกครอง</label><input name="parentName" class="input" type="text" /></div>
+    <div><label>โทรศัพท์</label><input name="phone" class="input" type="text" maxlength="15" /></div>
+    <div class="full"><label>ที่อยู่</label><textarea name="address" class="input" rows="3"></textarea></div>
+    <div><label>นักเรียนชื่อ</label><input name="studentName" class="input" type="text" /></div>
+    <div><label>เลขบัตรประชาชน</label><input name="idcard" class="input" type="text" /></div>
+    <div>
+        <label>ระดับชั้น/ปี</label>
+        <div class="select-wrapper">
+            <select name="classYear">
+                <option value="">-- เลือกชั้นปี --</option>
+                <option value="ปวช.1">ปวช.1</option>
+                <option value="ปวช.2">ปวช.2</option>
+                <option value="ปวช.3">ปวช.3</option>
+                <option value="ปวส.1">ปวส.1</option>
+                <option value="ปวส.2">ปวส.2</option>
+            </select>
+        </div>
+    </div>
+
+    <div>
+        <label>สาขา</label>
+        <div class="select-wrapper">
+            <select name="major">
+                <option value="">-- เลือกสาขา --</option>
+                <option value="คอมพิวเตอร์ธุรกิจ">คอมพิวเตอร์ธุรกิจ</option>
+                <option value="การตลาด">การตลาด</option>
+                <option value="บัญชี">บัญชี</option>
+                <option value="ไฟฟ้า">ไฟฟ้า</option>
+                <option value="ช่างยนต์">ช่างยนต์</option>
+            </select>
+        </div>
+    </div>
+    <div><label>ปีการศึกษา</label><input name="eduYear" class="input" value="2568" /></div>
+</div>
+
+<div class="fieldset" style="margin-top:15px">
+    <strong>ข้อมูลเพิ่มเติม</strong>
+    <div class="row" style="margin-top:8px">
+        <div><label>เลขบัตรประชาชนผู้ปกครอง</label><input name="parentId" class="input" type="text" /></div>
+        <div>
+            <label>ความสัมพันธ์กับนักเรียน</label>
+            <div class="select-wrapper">
+                <select name="relation">
+                    <option value="">-- เลือก --</option>
+                    <option value="บิดา">บิดา</option>
+                    <option value="มารดา">มารดา</option>
+                    <option value="ผู้ปกครอง">ผู้ปกครอง</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div><label>วันเกิดนักเรียน</label><input type="date" name="dob" class="input" /></div>
+        <div><label>อายุ</label><input name="age" class="input" type="number" /></div>
+    </div>
+    <div><label>ห้อง/กลุ่มเรียน</label><input name="classGroup" class="input" type="text" /></div>
+</div>
+
+<div class="fieldset" style="margin-top:15px">
+    <strong>รายการค่าใช้จ่าย</strong>
+    <div class="row" style="margin-top:8px">
+        <div><label>ค่าเครื่องแบบ</label><input name="uniformFee" class="input" type="number" value="950" /></div>
+        <div><label>ค่าอุปกรณ์</label><input name="supplyFee" class="input" type="number" value="260" /></div>
+    </div>
+    <p>รวมทั้งสิ้น: <span id="totalDisplay">- บาท</span></p>
+</div>
+
+<div class="preview-docs" style="margin-top:15px">
+  <h3>เอกสารส่วนตัว</h3>
+  <div class="file-blocks">
+    <label class="file-block">
+      <span>บัตรประชาชน</span>
+      <input type="file" name="idcardFile">
+    </label>
+    <label class="file-block">
+      <span>ทะเบียนบ้าน</span>
+      <input type="file" name="houseFile">
+    </label>
+    <label class="file-block">
+      <span>เอกสารเพิ่มเติม</span>
+      <input type="file" name="extraFile">
+    </label>
+    <label class="file-block">
+      <span>หลักฐานการโอนเงิน</span>
+      <input type="file" name="proofData">
+    </label>
+  </div>
+</div>
+
+<div class="center" style="margin-top:20px;">
+<button type="submit">💾 บันทึกข้อมูล</button>
+</div>
+
+</form>
+</div>
+
+<script>
+const uniformInput = document.querySelector('input[name="uniformFee"]');
+const supplyInput = document.querySelector('input[name="supplyFee"]');
+const totalDisplay = document.getElementById('totalDisplay');
+
+function updateTotal(){
+    const u = Number(uniformInput.value||0);
+    const s = Number(supplyInput.value||0);
+    totalDisplay.textContent = (u+s).toLocaleString('th-TH') + " บาท";
+}
+
+uniformInput.addEventListener('input', updateTotal);
+supplyInput.addEventListener('input', updateTotal);
+updateTotal();
+</script>
+
+</body>
+</html>
